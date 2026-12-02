@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HEXA Stok | Envanter</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<header><div class="brand"><span class="mark" aria-hidden="true">H</span> HEXA <span>STOK</span></div><span class="location">Envanter</span></header>
+<main>
+  <section class="intro">
+    <div><h1>Stok yönetimi</h1><p>Mobilya ürünlerini ve stok adetlerini tek ekrandan yönet.</p></div>
+    <button id="add" class="primary" disabled>＋ Ürün ekle</button>
+  </section>
+  <section class="metrics" aria-label="Stok özeti">
+    <article><span>Toplam ürün</span><strong id="total">—</strong></article>
+    <article><span>Azalan stok <small>1–5 adet</small></span><strong id="low">—</strong></article>
+    <article><span>Stokta yok</span><strong id="empty">—</strong></article>
+  </section>
+  <section class="panel" aria-labelledby="products-title">
+    <div class="toolbar">
+      <h2 id="products-title">Ürünler <small id="count"></small></h2>
+      <input id="search" type="search" aria-label="Ürün veya kategori ara" placeholder="Ürün veya kategori ara">
+    </div>
+    <div class="table-wrap">
+      <table><thead><tr><th scope="col">Ürün</th><th scope="col">Kategori</th><th scope="col">Stok</th><th scope="col">Birim fiyat</th><th scope="col">İşlemler</th></tr></thead><tbody id="rows"></tbody></table>
+    </div>
+    <p id="state">Ürünler yükleniyor…</p>
+    <button id="retry" class="retry" hidden>Tekrar dene</button>
+  </section>
+  <p id="status" role="status"></p>
+</main>
+<dialog id="editor" aria-labelledby="editor-title">
+  <form id="product-form">
+    <h2 id="editor-title">Ürün ekle</h2>
+    <label>Ürün adı <input name="name" maxlength="80" required autofocus></label>
+    <label>Kategori <input name="category" maxlength="40" required></label>
+    <div class="fields">
+      <label>Stok adedi <input name="quantity" type="number" min="0" max="1000000" step="1" required></label>
+      <label>Birim fiyat (₺) <input name="price" type="number" min="0" max="100000000" step="0.01" required></label>
+    </div>
+    <p class="error" id="editor-error" role="alert"></p>
+    <div class="actions"><button type="button" data-close>Vazgeç</button><button class="primary">Kaydet</button></div>
+  </form>
+</dialog>
+<dialog id="deletion" aria-labelledby="delete-title">
+  <form id="delete-form">
+    <h2 id="delete-title">Ürün sil</h2><p id="delete-message"></p><p class="error" id="delete-error" role="alert"></p>
+    <div class="actions"><button type="button" data-close autofocus>Vazgeç</button><button class="danger">Ürünü sil</button></div>
+  </form>
+</dialog>
+</body>
+</html>
